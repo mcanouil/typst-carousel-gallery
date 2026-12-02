@@ -173,6 +173,11 @@ fi
 # `--max-time` bounds one attempt only, and a long Retry-After can hold each
 # retry for minutes. `--retry-max-time` starts no retry after a minute, so with
 # the 20 seconds of the attempt in flight the fetch ends within 80 seconds.
+#
+# The exit status alone does not prove a fetch. curl 8.18.0 exits 0 when it
+# stops retrying because a Retry-After is longer than `--retry-max-time`, and
+# then it writes no file. A fetch counts only when the file exists and is not
+# empty.
 CARD_URL="https://opengraph.githubassets.com/1/${REPO_SLUG}"
 CARD_REL="assets/social/og-image.png"
 CARD_PATH="${DOCS_DIR}/${CARD_REL}"
@@ -244,7 +249,7 @@ elif card_is_committed; then
 elif [[ -n "$(find "${CARD_PATH}" -mtime -1 2>/dev/null)" ]]; then
 	printf '[pre-render] Social card cached under a day ago; not refetching\n'
 elif ! curl -fsSL --max-time 20 --retry 3 --retry-delay 2 --retry-max-time 60 --create-dirs \
-	"${CARD_URL}" -o "${CARD_PATH}.tmp"; then
+	"${CARD_URL}" -o "${CARD_PATH}.tmp" || [[ ! -s "${CARD_PATH}.tmp" ]]; then
 	rm -f "${CARD_PATH}.tmp"
 	card_unavailable "could not fetch ${CARD_URL}"
 elif [[ "$(card_height "${CARD_PATH}.tmp")" == "${PLACEHOLDER_HEIGHT}" ]]; then
