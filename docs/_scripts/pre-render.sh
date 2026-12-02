@@ -174,10 +174,9 @@ fi
 # retry for minutes. `--retry-max-time` starts no retry after a minute, so with
 # the 20 seconds of the attempt in flight the fetch ends within 80 seconds.
 #
-# The exit status alone does not prove a fetch. curl 8.18.0 exits 0 when it
-# stops retrying because a Retry-After is longer than `--retry-max-time`, and
-# then it writes no file. A fetch counts only when the file exists and is not
-# empty.
+# curl 8.18.0 exits 0, and writes no file, when it stops retrying because a
+# Retry-After is longer than `--retry-max-time`. So a missing or empty file
+# also counts as a failed fetch.
 CARD_URL="https://opengraph.githubassets.com/1/${REPO_SLUG}"
 CARD_REL="assets/social/og-image.png"
 CARD_PATH="${DOCS_DIR}/${CARD_REL}"
