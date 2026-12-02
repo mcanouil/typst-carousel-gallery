@@ -138,7 +138,7 @@ extensions:
 metadata-files:
   - _atelier-version.yml
 
-# The site's own type, on the terminal preset. The chrome stays quiet: every
+# The site's own type, on the default preset. The chrome stays quiet: every
 # card in the gallery carries a deck in its own colours.
 brand: _brand.yml
 
